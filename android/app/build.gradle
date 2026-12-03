@@ -1,0 +1,37 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'br.com.monteiro.erp'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'br.com.monteiro.erp'
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    flavorDimensions 'empresa'
+    productFlavors {
+        buffet {
+            dimension 'empresa'
+            applicationId 'br.com.monteiro.erp.buffet'
+            resValue 'string', 'app_name', 'Buffet Tropical'
+        }
+        monteiro {
+            dimension 'empresa'
+            applicationId 'br.com.monteiro.erp.monteiro'
+            resValue 'string', 'app_name', 'Monteiro Eventos'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+}
