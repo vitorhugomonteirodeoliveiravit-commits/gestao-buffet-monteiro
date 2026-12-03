@@ -1,0 +1,71 @@
+name: Gerar aplicativos Android e Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - 'desktop/**'
+      - 'buffet/**'
+      - 'monteiro/**'
+      - '.github/workflows/build-installers.yml'
+permissions:
+  contents: read
+jobs:
+  android:
+    name: Android - dois APKs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Preparar os apps
+        run: |
+          mkdir -p android/app/src/{buffet,monteiro}/assets
+          mkdir -p android/app/src/{buffet,monteiro}/res/drawable-nodpi
+          cp buffet/index.html android/app/src/buffet/assets/index.html
+          cp monteiro/index.html android/app/src/monteiro/assets/index.html
+          cp buffet/icon-192.png android/app/src/buffet/res/drawable-nodpi/ic_launcher.png
+          cp monteiro/icon-192.png android/app/src/monteiro/res/drawable-nodpi/ic_launcher.png
+      - name: Criar APKs debug
+        working-directory: android
+        run: gradle :app:assembleBuffetDebug :app:assembleMonteiroDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Android-APKs
+          path: android/app/build/outputs/apk/*/debug/*.apk
+          if-no-files-found: error
+  windows:
+    name: Windows - dois instaladores
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar dependências
+        working-directory: desktop
+        run: npm install --no-audit --no-fund
+      - name: Instalar Pillow para gerar ícones
+        run: python -m pip install pillow
+      - name: Gerar instalador Buffet Tropical
+        working-directory: desktop
+        run: |
+          python prepare.py buffet
+          npm run build:buffet
+      - name: Gerar instalador Monteiro Eventos
+        working-directory: desktop
+        run: |
+          python prepare.py monteiro
+          npm run build:monteiro
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Windows-Instaladores
+          path: desktop/dist/*.exe
+          if-no-files-found: error
