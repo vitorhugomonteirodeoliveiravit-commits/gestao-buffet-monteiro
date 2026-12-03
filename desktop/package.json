@@ -1,0 +1,15 @@
+{
+  "name": "suite-monteiro-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aplicativos de gestão Buffet Tropical e Monteiro Eventos",
+  "main": "main.js",
+  "scripts": {
+    "build:buffet": "electron-builder --win nsis --x64 --config electron-builder.buffet.json",
+    "build:monteiro": "electron-builder --win nsis --x64 --config electron-builder.monteiro.json"
+  },
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.0"
+  }
+}
