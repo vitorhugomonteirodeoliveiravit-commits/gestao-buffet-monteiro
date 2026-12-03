@@ -59,3 +59,14 @@ O projeto também possui código para gerar **dois APKs Android** e **dois insta
 - `desktop/` — Electron + electron-builder, gera instaladores NSIS separados para Windows x64;
 - `.github/workflows/build-installers.yml` — builds sob demanda e a cada atualização relevante;
 - `buffet/` e `monteiro/` — interfaces web usadas pelos aplicativos e pelo GitHub Pages.
+
+## Atualização de cadastros e Drive (v4.1 — 03/12/2026)
+
+- CPF e CNPJ recebem **máscara automática** ao digitar. O CNPJ admite o formato alfanumérico de 14 caracteres, cuja emissão começou em 2026; os dois caracteres verificadores finais precisam ser numéricos. A máscara não consulta a Receita Federal e não garante que o documento exista.
+- Campos monetários de notas, financeiro, estoque, eventos, contratos e faturamento anterior usam **formatação R$ 1.234,56** e continuam gravando números para os cálculos. Não misture valores previstos de orçamentos com faturamento efetivo.
+- As seções **Notas fiscais** e **Configurações** exibem atalhos para as pastas Google Drive de cada marca: Buffet Tropical usa exclusivamente suas pastas e Monteiro Eventos as suas.
+- O botão **Exportar backup desta empresa** gera arquivo JSON apenas da marca selecionada e pode ser restaurado no aplicativo da mesma empresa, preservando os registros da outra marca quando compartilhados no navegador.
+- No APK Android, ao exportar o backup ou um anexo, o seletor de documentos do Android pode oferecer **Google Drive** para salvar o arquivo na pasta desejada. Isso exige escolher manualmente a pasta e ter o Drive instalado/autorizado.
+- **Ainda não há sincronização automática com Google Drive nem login Google dentro dos aplicativos.** Essa integração exige OAuth/credenciais Google e, para sincronização entre dispositivos com controle de concorrência, um backend apropriado. Os conectores do ChatGPT não são credenciais incorporadas aos apps.
+
+**Proteção:** não inclua backups, notas reais, CPF, extratos ou senhas nos arquivos públicos deste repositório. Faça testes com dados fictícios antes de usar informações empresariais. Os aplicativos móveis ainda são versões de teste, sem assinatura de distribuição definitiva.
