@@ -11,6 +11,9 @@ on:
       - '.github/workflows/build-installers.yml'
 permissions:
   contents: read
+concurrency:
+  group: installers-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   android:
     name: Android - dois APKs
