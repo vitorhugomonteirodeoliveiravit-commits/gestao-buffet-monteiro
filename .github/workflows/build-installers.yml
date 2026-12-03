@@ -26,13 +26,7 @@ jobs:
         with:
           gradle-version: '8.9'
       - name: Preparar os apps
-        run: |
-          mkdir -p android/app/src/{buffet,monteiro}/assets
-          mkdir -p android/app/src/{buffet,monteiro}/res/drawable-nodpi
-          cp buffet/index.html android/app/src/buffet/assets/index.html
-          cp monteiro/index.html android/app/src/monteiro/assets/index.html
-          cp buffet/icon-192.png android/app/src/buffet/res/drawable-nodpi/ic_launcher.png
-          cp monteiro/icon-192.png android/app/src/monteiro/res/drawable-nodpi/ic_launcher.png
+        run: python android/prepare.py
       - name: Criar APKs debug
         working-directory: android
         run: gradle :app:assembleBuffetDebug :app:assembleMonteiroDebug --no-daemon
