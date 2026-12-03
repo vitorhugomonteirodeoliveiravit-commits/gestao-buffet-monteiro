@@ -36,3 +36,26 @@ Se as duas marcas compartilham CNPJ, configure o mesmo CNPJ e utilize os dois ap
 Os limites de MEI são configuráveis e devem ser conferidos com a legislação aplicável ao período e ao CNPJ.
 
 Versão ADM 4.0 • 03/12/2026
+
+
+## Aplicativos nativos para instalar sem GitHub Pages
+
+O projeto também possui código para gerar **dois APKs Android** e **dois instaladores Windows (.exe)**. São aplicativos separados por marca e usam a interface administrativa v4 como conteúdo interno. O GitHub Pages não é necessário para executar os aplicativos depois da instalação.
+
+### Como obter os instaladores
+
+1. Abra [Actions > Gerar aplicativos Android e Windows](https://github.com/vitorhugomonteirodeoliveiravit-commits/gestao-buffet-monteiro/actions/workflows/build-installers.yml).
+2. Escolha a execução mais recente **concluída com sucesso**.
+3. Em **Artifacts**, baixe **Android-APKs** ou **Windows-Instaladores**.
+4. Extraia o ZIP; nele haverá dois arquivos, um para cada empresa.
+5. No Android, instale o APK correspondente (pode exigir permissão para instalar o arquivo de fonte externa); no Windows, execute o instalador correspondente.
+6. Após abrir o aplicativo, entre em **Configurações** para cadastrar CNPJ e fazer backups.
+
+> **Importante:** as primeiras versões Android são compilações de teste com assinatura debug; os EXEs não têm certificado de assinatura de código. Não são versões de produção auditadas. Faça backups periódicos. Os dados de cada dispositivo não são sincronizados, e o acesso aos registros ainda não possui login. Para uso fiscal real, confirme a legislação e os totais com um contador. Notas fiscais são registradas, não emitidas oficialmente.
+
+### Para desenvolvedores
+
+- `android/` — Android Java WebViewAssetLoader com dois product flavors (Buffet e Monteiro) e compartilhamento para exportar arquivos no Android;
+- `desktop/` — Electron + electron-builder, gera instaladores NSIS separados para Windows x64;
+- `.github/workflows/build-installers.yml` — builds sob demanda e a cada atualização relevante;
+- `buffet/` e `monteiro/` — interfaces web usadas pelos aplicativos e pelo GitHub Pages.
